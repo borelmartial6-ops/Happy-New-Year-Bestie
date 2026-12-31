@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour toi ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fbe8ee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: #4a2c36;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      min-height: 100vh;
+      padding: 24px 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Bouton retour */
+    .back-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      background: #fff;
+      border: 2px solid #f2b6c6;
+      color: #d6456b;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(214,69,107,0.12);
+      transition: transform 0.2s;
+    }
+    .back-btn:hover { transform: scale(1.05); }
+
+    /* Écran 1 : Question */
+    .cat-art {
+      font-size: 90px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.06));
+      user-select: none;
+      transition: transform 0.3s;
+    }
+    .question-text {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: #5c2a3a;
+      margin-bottom: 28px;
+    }
+    .buttons-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .btn-yes {
+      background: #67c587;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 16px 40px;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 0 #4ca168;
+      transition: all 0.25s ease;
+    }
+    .btn-yes:hover { filter: brightness(1.05); }
+    .btn-no {
+      background: #e35d6a;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 16px 40px;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 0 #b8424e;
+      transition: all 0.25s ease;
+    }
+
+    /* Écran 2 : Menu des 3 cadeaux */
+    .gift-grid {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .gift-card {
+      width: 180px;
+      background: #f9d5e0;
+      border: 3px solid #f2b1c4;
+      border-radius: 22px;
+      padding: 26px 16px;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+      box-shadow: 0 8px 20px rgba(214,69,107,0.12);
+    }
+    .gift-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      background: #fff;
+      box-shadow: 0 12px 26px rgba(214,69,107,0.22);
+    }
+    .gift-icon {
+      font-size: 64px;
+      margin-bottom: 10px;
+    }
+    .gift-label {
+      font-weight: 800;
+      color: #d6456b;
+      letter-spacing: 1px;
+    }
+
+    /* Cadeau 1 : Souvenirs (Polaroids) */
+    .memories-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #b83258;
+      margin-top: 18px;
+    }
+    .memories-layout {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .polaroid-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 28px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      width: 210px;
+      transition: transform 0.25s;
+    }
+    .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 5; }
+    .polaroid img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #f5d8e2;
+    }
+    .strips-wrap {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+    .photo-strip {
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 115px;
+    }
+    .photo-strip img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      display: block;
+      background: #f5d8e2;
+    }
+    .caption-sub {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: #a64d68;
+      margin-top: 6px;
+    }
+
+    /* Cadeau 2 : Chanson & Vinyle */
+    .music-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(214,69,107,0.16);
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 820px;
+      border: 3px solid #f7c6d5;
+    }
+    .vinyl-wrap {
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vinyl {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #181818 0 4px, #2a2a2a 5px 6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      animation: spin 6s linear infinite;
+    }
+    .vinyl-center {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #f28cab;
+      border: 4px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      padding: 4px;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .player-side {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .yt-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: none;
+      overflow: hidden;
+      background: #000;
+    }
+    .fake-controls {
+      background: #f9d5e0;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      color: #d6456b;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Cadeau 3 : Lettre */
+    .letter-paper {
+      position: relative;
+      background: #fffdfb;
+      border: 2px solid #f2cfd8;
+      border-radius: 16px;
+      padding: 48px 36px;
+      max-width: 760px;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .kiss-deco {
+      position: absolute;
+      font-size: 38px;
+      opacity: 0.75;
+      pointer-events: none;
+      user-select: none;
+    }
+    .letter-paper h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      color: #b83258;
+      margin-bottom: 18px;
+    }
+    .letter-body {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+      line-height: 1.7;
+      color: #3f2830;
+      white-space: pre-line;
+    }
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      color: #b83258;
+      text-align: right;
+      margin-top: 24px;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .memories-layout { grid-template-columns: 1fr; }
+      .letter-paper { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bouton retour global (visible sur les sous-écrans) -->
+  <button class="back-btn" id="backBtn" style="display:none;" onclick="goToScreen('giftsScreen')">← Retour</button>
+
+  <!-- ÉCRAN 1 : QUESTION -->
+  <section class="screen active" id="questionScreen">
+    <div class="cat-art" id="catArt">🐱💕</div>
+    <h1 class="question-text" id="questionText"></h1>
+    <div class="buttons-wrap">
+      <button class="btn-yes" id="yesBtn" onclick="goToScreen('giftsScreen')">OUI</button>
+      <button class="btn-no" id="noBtn" onclick="handleNoClick()">NON</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 2 : CHOIX DES 3 CADEAUX -->
+  <section class="screen" id="giftsScreen">
+    <div class="cat-art">🥰💖</div>
+    <h1 class="question-text" id="yesTitle"></h1>
+    <div class="gift-grid">
+      <div class="gift-card" onclick="goToScreen('memoriesScreen')">
+        <div class="gift-icon">🎁</div>
+        <div class="gift-label">CADEAU 1</div>
+      </div>
+      <div class="gift-card" onclick="goToScreen('musicScreen')">
+        <div class="gift-icon">🎁</div>
+        <div class="gift-label">CADEAU 2</div>
+      </div>
+      <div class="gift-card" onclick="goToScreen('letterScreen')">
+        <div class="gift-icon">🎁</div>
+        <div class="gift-label">CADEAU 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CADEAU 1 : SOUVENIRS -->
+  <section class="screen" id="memoriesScreen">
+    <div class="memories-layout">
+      <div class="polaroid-col" id="leftPolaroids"></div>
+      <div class="strips-wrap" id="middleStrips"></div>
+      <div class="polaroid-col" id="rightPolaroids"></div>
+    </div>
+    <h2 class="memories-title" id="memoriesTitle"></h2>
+  </section>
+
+  <!-- CADEAU 2 : CHANSON -->
+  <section class="screen" id="musicScreen">
+    <h2 class="memories-title" id="musicTitle" style="margin-bottom:18px;"></h2>
+    <div class="music-card">
+      <div class="vinyl-wrap">
+        <div class="vinyl">
+          <div class="vinyl-center" id="vinylLabel"></div>
+        </div>
+      </div>
+      <div class="player-side">
+        <div id="trackTitle" style="font-weight:700; color:#b83258; text-align:left;"></div>
+        <audio id="audioPlayer" controls style="width:100%; border-radius:12px;"></audio>
+        <div class="fake-controls" style="justify-content:space-between;">
+          <button type="button" onclick="prevTrack()" style="background:#fff;border:none;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700;color:#d6456b;">⏮ Préc.</button>
+          <button type="button" onclick="nextTrack()" style="background:#fff;border:none;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700;color:#d6456b;">Suiv. ⏭</button>
+        </div>
+        <div id="playlistBox" style="display:flex;flex-direction:column;gap:6px;text-align:left;max-height:140px;overflow:auto;"></div>
+        <div class="fake-controls">
+          <span>⏮</span>
+          <span>▶ / ⏸</span>
+          <span>⏭</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CADEAU 3 : LETTRE -->
+  <section class="screen" id="letterScreen">
+    <div class="letter-paper">
+      <span class="kiss-deco" style="top:8px; left:12px; transform:rotate(-18deg);">💋</span>
+      <span class="kiss-deco" style="top:10px; right:16px; transform:rotate(14deg);">💋</span>
+      <span class="kiss-deco" style="bottom:8px; left:22px; transform:rotate(12deg);">💋</span>
+      <span class="kiss-deco" style="bottom:10px; right:18px; transform:rotate(-12deg);">💋</span>
+
+      <h2 id="letterGreeting"></h2>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-sign" id="letterSign"></div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    //  ZONE DE PERSONNALISATION (Modifie uniquement ce bloc à ta guise !)
+    // =========================================================================
+    const CONFIG = {
+      // Titre de l'onglet
+      pageTitle: "Pour toi ❤️",
+
+      // Écran 1 : La question (ex: "Est-ce que tu m'aimes ? ❤️" ou "Prête pour ta surprise d'anniversaire ? 🎉")
+      question: "Est-ce que tu m'aimes ? ❤️",
+      yesText: "OUI",
+      noText: "NON",
+
+      // Réactions successives si la personne clique sur "NON"
+      noReactions: [
+        { text: "Non, ce n'est pas la bonne réponse...", emoji: "🙈" },
+        { text: "Sois sérieuse un instant...", emoji: "🥺" },
+        { text: "Allez, dernière chance...", emoji: "😭" },
+        { text: "Tu n'as plus le choix !", emoji: "😏" }
+      ],
+
+      // Écran 2 : Titre après avoir cliqué sur OUI
+      yesTitle: "Je savais que tu dirais oui 💕",
+
+      // Cadeau 1 : Souvenirs (Remplace les liens par tes propres photos)
+      memoriesTitle: "Nos souvenirs capturés",
+      leftPolaroids: [
+        { img: "tof2/besti3.JPEG", caption: "meine beste freundin", rot: "-4deg" },
+        { img: "tof2/besti5.JPEG", caption: "chaque instant compte", rot: "3deg" }
+      ],
+      rightPolaroids: [
+        { img: "tof2/besto1.JPG", caption: "le Besto aue je suis", rot: "4deg" },
+        { img: "tof2/besti6.JPEG", caption: "pour toujours", rot: "-3deg" }
+      ],
+      strip1: [
+        "tof2/besti1.JPEG",
+        "tof2/besto2.JPG",
+        "tof2/besti2.JPEG",
+        "tof2/besto3.JPG"
+      ],
+      strip2: [
+        "tof2/besto4.JPG",
+        "tof2/besti8.JPEG",
+        "tof2/besto5.JPG",
+        "tof2/besti4.JPEG"
+      ],
+
+      // Cadeau 2 : Chanson YouTube (mets uniquement l'ID de la vidéo YouTube après "v=")
+      musicTitle: "Une chanson qui me rappelle nous",
+      vinylText: "OUR SONG",
+      playlist: [
+        { title: "Titre 1 - Tayc&Dadju tellement belle", src: "hits2/tellementbelle.mp3" },
+        { title: "Titre 2 - Tayc GIRLFRIEND", src: "hits2/GIRLFRIEND.mp3" },
+        { title: "Titre 3 - ruth.B Dandelions", src: "hits2/dandelions.mp3" } 
+      ],
+
+      // Cadeau 3 : La lettre
+      letterGreeting: "Ma bestie Noémi,",
+      letterBody: `       
+​À l'aube de cette nouvelle année, je voulais juste te dire à quel point ta présence compte pour moi. On a traversé des fous rires, des doutes, des journées ordinaires et des moments inoubliables, et à chaque fois, savoir que tu es là change tout.
+
+​Je te souhaite une année remplie de paix, de réussites, de santé et de petits bonheurs qui arrivent sans prévenir. Que 2027 te rapproche de tout ce que tu mérites vraiment.
+
+​Merci d'être cette amie sincère et précieuse. Bonne année !
+
+`,
+      letterSign: "la meilleure  ❤️"
+    };
+    // =========================================================================
+
+    // Initialisation du contenu
+    document.title = CONFIG.pageTitle;
+    document.getElementById("questionText").textContent = CONFIG.question;
+    document.getElementById("yesBtn").textContent = CONFIG.yesText;
+    document.getElementById("noBtn").textContent = CONFIG.noText;
+    document.getElementById("yesTitle").textContent = CONFIG.yesTitle;
+    document.getElementById("memoriesTitle").textContent = CONFIG.memoriesTitle;
+    document.getElementById("musicTitle").textContent = CONFIG.musicTitle;
+    document.getElementById("vinylLabel").textContent = CONFIG.vinylText;
+	const audioPlayer = document.getElementById("audioPlayer");
+    const vinylDisc = document.getElementById("vinylDisc");
+    const playlistBox = document.getElementById("playlistBox");
+    let currentTrack = 0;
+
+    function loadTrack(index, autoplay = false) {
+      if (!CONFIG.playlist || !CONFIG.playlist.length) return;
+      currentTrack = (index + CONFIG.playlist.length) % CONFIG.playlist.length;
+      const track = CONFIG.playlist[currentTrack];
+      audioPlayer.src = track.src;
+      const titleEl = document.getElementById("trackTitle");
+      if (titleEl) titleEl.textContent = `♪ ${track.title}`;
+      renderPlaylist();
+      if (autoplay) audioPlayer.play().catch(() => {});
+    }
+
+    function renderPlaylist() {
+      if (!playlistBox) return;
+      playlistBox.innerHTML = "";
+      CONFIG.playlist.forEach((track, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = `${i + 1}. ${track.title}`;
+        btn.style.cssText = `padding:8px 12px;border-radius:10px;border:1px solid #f2b6c6;cursor:pointer;text-align:left;font-weight:600;background:${i === currentTrack ? "#f9d5e0" : "#fff"};color:#5c2a3a;`;
+        btn.onclick = () => loadTrack(i, true);
+        playlistBox.appendChild(btn);
+      });
+    }
+
+    function prevTrack() { loadTrack(currentTrack - 1, true); }
+    function nextTrack() { loadTrack(currentTrack + 1, true); }
+
+    if (audioPlayer) {
+      audioPlayer.addEventListener("play", () => vinylDisc && vinylDisc.classList.remove("paused"));
+      audioPlayer.addEventListener("pause", () => vinylDisc && vinylDisc.classList.add("paused"));
+      audioPlayer.addEventListener("ended", () => nextTrack());
+    }
+    loadTrack(0, false);
+    document.getElementById("letterGreeting").textContent = CONFIG.letterGreeting;
+    document.getElementById("letterBody").textContent = CONFIG.letterBody;
+    document.getElementById("letterSign").textContent = CONFIG.letterSign;
+
+    // Remplissage des Polaroids
+    function renderPolaroids(containerId, items) {
+      const container = document.getElementById(containerId);
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "polaroid";
+        div.style.transform = `rotate(${item.rot})`;
+        div.innerHTML = `<img src="${item.img}" alt="Souvenir" /><div class="caption-sub">${item.caption}</div>`;
+        container.appendChild(div);
+      });
+    }
+    renderPolaroids("leftPolaroids", CONFIG.leftPolaroids);
+    renderPolaroids("rightPolaroids", CONFIG.rightPolaroids);
+
+    // Remplissage des bandes verticales
+    const stripsWrap = document.getElementById("middleStrips");
+    [CONFIG.strip1, CONFIG.strip2].forEach(strip => {
+      const col = document.createElement("div");
+      col.className = "photo-strip";
+      strip.forEach(url => {
+        col.innerHTML += `<img src="${url}" alt="Souvenir" />`;
+      });
+      stripsWrap.appendChild(col);
+    });
+
+    // Logique du bouton NON (le OUI grossit, le NON rétrécit)
+    let noCount = 0;
+    let yesScale = 1;
+    let noScale = 1;
+
+    function handleNoClick() {
+      const reaction = CONFIG.noReactions[Math.min(noCount, CONFIG.noReactions.length - 1)];
+      document.getElementById("questionText").textContent = reaction.text;
+      document.getElementById("catArt").textContent = reaction.emoji;
+
+      noCount++;
+      yesScale += 0.35;
+      noScale = Math.max(0.45, noScale - 0.14);
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${noScale})`;
+
+      if (noCount >= CONFIG.noReactions.length) {
+        noBtn.style.opacity = "0.6";
+      }
+    }
+
+    // Navigation entre les écrans
+    function goToScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      const backBtn = document.getElementById("backBtn");
+      backBtn.style.display = (id === "memoriesScreen" || id === "musicScreen" || id === "letterScreen") ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
